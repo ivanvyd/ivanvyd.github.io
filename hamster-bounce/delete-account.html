@@ -39,7 +39,7 @@ thead th { background: #e8f2ea; }
 
 <h1>Delete your Hamster Bounce account</h1>
 <p class="lead">This page explains how to delete your account and data for <strong>Hamster Bounce</strong>, the game by <strong>ivanvyd</strong> (ivanvyd games, the game studio of Vydrin Ivan Denysovych).</p>
-<p>Last updated: <time datetime="2026-11-03">3 November, 2026</time></p>
+<p>Last updated: <time datetime="2026-12-05">5 December, 2026</time></p>
 <p>You only have an account if you played online. Without one, the game's data is only on your device. A parent or guardian can delete a child's account in the same ways.</p>
 
 <h2 id="in-app">Option 1: delete in the game (fastest)</h2>
@@ -80,6 +80,7 @@ thead th { background: #e8f2ea; }
 <tbody>
 <tr><td>Online account: account ID, sign-in key hash, recovery code hash, accepted terms</td><td>Deleted at once. The account can no longer sign in.</td></tr>
 <tr><td>Link to Google Play Games (a hash of your Play Games player ID), if you linked it</td><td>Deleted at once. Signing in with Google Play Games no longer brings the account back.</td></tr>
+<tr><td>Devices that joined the account with a device code (a hash of each device's key, the kind of device and when it joined)</td><td>Deleted at once. Those devices can no longer sign in to the account.</td></tr>
 <tr><td>Generated name and colour, nickname and its check records, looks, emotes, Stars, receipts for rounds added later, trophies, leaderboard rows</td><td>Deleted at once. Your card disappears from leaderboards.</td></tr>
 <tr><td>Match record (ranked matches, wins and bonks) and free gift progress</td><td>Deleted at once. Your profile page disappears.</td></tr>
 <tr><td>Friend code, friends, requests, blocks, parties, recent players</td><td>Deleted at once.</td></tr>
@@ -89,8 +90,8 @@ thead th { background: #e8f2ea; }
 <tr><td>Reports you made about other players</td><td>Kept with only a hashed reference to you, until 90 days after the last report about that player.</td></tr>
 <tr><td>Room rosters (who was in which match)</td><td>Kept for 7 days after each match you joined, then deleted.</td></tr>
 <tr><td>Your name in other players' recent-player lists</td><td>No longer shown, and removed from their lists within about a day.</td></tr>
-<tr><td>Purchase records for refunds and fraud checks</td><td>For each purchase we keep a scrambled (hashed) purchase reference, the item, whether it was refunded, and the hashed account reference that Google Play also holds. These records contain no name or contact details. They stop the same purchase being claimed by another account and let us match refunds. We keep them while the account exists and delete them 180 days after the account is deleted. A refund notice from Google for a purchase we never recorded holds only a hashed purchase reference and is deleted 180 days after it arrives.</td></tr>
-<tr><td>Deletion record</td><td>A hashed account reference, the deletion time, and a mark that the old sign-in key and recovery code are cancelled. They hold no name, progress or contact details, and stop the account from coming back. Deleted 180 days after the account.</td></tr>
+<tr><td>Purchase records for refunds and fraud checks</td><td>For each purchase we keep a scrambled (hashed) purchase reference, the item, whether it was refunded, and for a Google Play purchase the hashed account reference that Google Play also holds. These records contain no name or contact details. They stop the same purchase being claimed by another account and let us match refunds. We keep them while the account exists and delete them 180 days after the account is deleted. A refund notice from Google or Apple for a purchase we never recorded holds only a hashed purchase reference and is deleted 180 days after it arrives.</td></tr>
+<tr><td>Deletion record</td><td>A hashed account reference, the deletion time, and a mark that the old sign-in keys (one for each device on the account) and recovery code are cancelled. They hold no name, progress or contact details, and stop the account from coming back. Deleted 180 days after the account.</td></tr>
 <tr><td>Encrypted backups</td><td>Backups are encrypted and replaced on a rolling schedule, so anything deleted from the server disappears from every backup within about 12 weeks. If we ever restore a backup, we delete again any account that had been deleted.</td></tr>
 <tr><td>Your email to us (for email requests)</td><td>Kept only as long as we need it to handle the request and show that we did.</td></tr>
 </tbody>
@@ -99,11 +100,13 @@ thead th { background: #e8f2ea; }
 
 <h2 id="elsewhere">Data that we don't hold</h2>
 <ul>
-<li><strong>On your device:</strong> "Delete my data" in Settings wipes it, including the list of players you met. You can also uninstall the game, or open your phone's Settings, then Apps, then Hamster Bounce, then Storage, and tap Clear storage.</li>
+<li><strong>On your device:</strong> "Delete my data" in Settings wipes it, including the list of players you met. You can also uninstall the game, or open your phone's Settings, then Apps, then Hamster Bounce, then Storage, and tap Clear storage. On iPhone, touch and hold the app icon, then tap Remove App and Delete App.</li>
 <li><strong>Android backup:</strong> if backup is on, the progress saved on your device may be kept in your Google account's backup. Delete it in Google Drive under Storage, then Backups.</li>
+<li><strong>iPhone backup:</strong> an iCloud or computer backup may keep the progress saved on your iPhone, but not your sign-in key or the other files the game keeps. To remove it from iCloud, open Settings, tap your name, then iCloud, then Manage Account Storage (or Manage Storage), then Backups.</li>
 <li><strong>Google Play Games:</strong> your Play Games profile belongs to your Google account. Deleting your game account removes our link to it, not the profile.</li>
 <li><strong>Google Play purchases:</strong> Google Play keeps its own record of what you bought, so items like Remove ads come back when you reinstall. Google handles that record under its own policies.</li>
-<li><strong>Google ads data:</strong> see <a href="https://myadcenter.google.com">myadcenter.google.com</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
+<li><strong>App Store purchases:</strong> Apple keeps its own record of what you bought on iPhone, so items come back when you reinstall or tap Restore purchases. Apple handles that record under its own policies.</li>
+<li><strong>Google ads data (Android):</strong> see <a href="https://myadcenter.google.com">myadcenter.google.com</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
 </ul>
 
 <h2 id="questions">Questions</h2>

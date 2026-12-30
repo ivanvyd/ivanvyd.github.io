@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PUP PACK · A puppy puzzle by ivanvyd</title>
+  <meta name="description" content="Rotate puppy pieces on a garden board. Match three pups of one breed, try on hats and fill the paw meter for a disco.">
+  <meta name="theme-color" content="#fff9e9">
+  <meta property="og:title" content="PUP PACK">
+  <meta property="og:description" content="Can you fit one more corgi?">
+  <meta property="og:image" content="https://ivanvyd.github.io/pup-pack/media/postcard.webp">
+  <meta property="og:image:alt" content="A corgi in a blue bandana in a flower garden.">
+  <meta property="og:url" content="https://ivanvyd.github.io/pup-pack/">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="media/icon.png">
+  <link rel="canonical" href="https://ivanvyd.github.io/pup-pack/">
+  <link rel="stylesheet" href="garden.css">
+  <script src="garden.js" defer></script>
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M4 12h16m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+    </symbol>
+    <symbol id="paw" viewBox="0 0 40 40" fill="currentColor">
+      <ellipse cx="6.6" cy="17.3" rx="4.1" ry="5.7" transform="rotate(-24 6.6 17.3)"/>
+      <ellipse cx="14.7" cy="9.1" rx="4.2" ry="6" transform="rotate(-8 14.7 9.1)"/>
+      <ellipse cx="25.3" cy="9.1" rx="4.2" ry="6" transform="rotate(8 25.3 9.1)"/>
+      <ellipse cx="33.4" cy="17.3" rx="4.1" ry="5.7" transform="rotate(24 33.4 17.3)"/>
+      <path d="M20 18c5.9 0 12.6 8.8 12.6 13.5 0 4.4-4.7 6.3-8.6 4.6a10 10 0 0 0-8 0c-3.9 1.7-8.6-.2-8.6-4.6C7.4 26.8 14.1 18 20 18Z"/>
+    </symbol>
+  </svg>
+  <header class="top wrap">
+    <a class="studio" href="../index.html#games"><svg aria-hidden="true"><use href="#arrow"/></svg> ivanvyd</a>
+    <nav aria-label="Language" data-ru-label="Язык" class="locales" hidden>
+      <button type="button" lang="en" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
+      <button type="button" lang="ru" data-lang="ru" aria-pressed="false" aria-label="Русский">RU</button>
+    </nav>
+  </header>
+  <main>
+    <section class="garden wrap" aria-labelledby="title">
+      <h1 id="title"><img src="media/wordmark.webp" width="2172" height="724" alt="PUP PACK" fetchpriority="high"></h1>
+      <div class="portrait" aria-hidden="true">
+        <div class="arch"><img class="orchard" src="media/orchard.webp" width="941" height="1671" alt="" fetchpriority="high"></div>
+        <div class="shade"></div>
+        <img src="media/mascot.webp" alt="" class="dog" width="1536" height="1024" fetchpriority="high">
+        <svg class="butterfly" viewBox="0 0 170 130" fill="none">
+          <path d="M3 124c21-1 47-23 42-46-7-32-43-11-21 6 22 16 69-4 84-35" stroke="#346058" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="3 8"/>
+          <g transform="translate(118 34) rotate(24)" stroke="#28386d" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M-3 0C-15-38-51-28-29-3q-10 22 12 18Q-7 13-3 3M3 0C17-38 51-28 29-3q10 22-12 18Q7 13 3 3" fill="#61c2fe"/>
+            <path d="M-5-20q6 3 5 12 1-9 5-12M0-9v21"/>
+            <path d="M-26-15l3 3M26-15l-3 3" stroke="#fff4bd" stroke-width="6"/>
+          </g>
+        </svg>
+        <div class="posy">
+          <img class="stem" src="media/sprig.svg" alt="">
+          <img class="flower" src="media/garden_daisy.svg" alt="">
+          <img class="bud" src="media/garden_bud.svg" alt="">
+        </div>
+      </div>
+      <div class="intro">
+        <h2 data-ru="Ещё один корги поместится?">Room for one more corgi?</h2>
+        <p data-ru="Поворачивай фигуры и ставь щенков рядом. Трое одной породы соберутся в стаю и освободят место.">Turn a piece and find a spot on the lawn. Three pups of the same breed, side by side, clear space for the next pack.</p>
+        <div class="entry">
+          <a class="explore" href="#gallery"><span data-ru="Как играть">How to play</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="watch" href="media/en-gameplay.mp4" aria-controls="gameplay" aria-label="Watch 21 seconds of gameplay" data-ru-label="Посмотреть игру за 21 секунду">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6.6a.75.75 0 0 1 1.15-.64l8.4 5.4a.74.74 0 0 1 0 1.28l-8.4 5.4A.75.75 0 0 1 9 17.4Z" fill="currentColor"/></svg>
+            <span data-ru="Видео 21 с">Watch 21s</span>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="showcase" aria-labelledby="album-title" id="gallery" tabindex="-1">
+      <svg class="wave" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true" fill="currentColor">
+        <path d="M0 34C220 79 352 59 586 28S929-3 1130 22s210 7 310-10v60H0Z"/>
+      </svg>
+      <div class="wrap story">
+        <div class="story-copy">
+          <h2 id="album-title" data-ru="Один ход, две стаи">One move, two packs</h2>
+          <p id="caption" data-ru="На одной фигуре корги и хаски. Оба считаются отдельно. Найдёшь место, где каждый соберёт свою стаю?">A corgi and a husky share one piece. Each pup counts separately. Can you find a spot where they both complete a pack?</p>
+        </div>
+        <figure class="photo">
+          <svg aria-hidden="true" class="paws" viewBox="0 0 140 160"><use href="#paw" x="9" y="104" width="29" height="29" transform="rotate(20 25 120)"/><use href="#paw" x="62" y="69" width="29" height="29" transform="rotate(43 76 85)"/><use href="#paw" x="66" y="13" width="29" height="29" transform="rotate(34 81 28)"/></svg>
+          <a id="zoom" href="media/en-pair.webp" aria-label="Open full screenshot" data-ru-label="Открыть снимок целиком">
+            <img id="screen" width="1080" height="1920" src="media/en-pair.webp" alt="A corgi and a husky share a square on the seven-by-seven board.">
+            <svg class="zoom-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10V5h5m4 0h5v5m0 4v5h-5m-4 0H5v-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+          </a>
+          <video id="gameplay" width="1080" height="1920" controls playsinline preload="none" tabindex="0" hidden aria-label="PUP PACK gameplay, 21 seconds" data-ru-label="PUP PACK в игре, 21 секунда" aria-describedby="caption"></video>
+          <img class="daisy" src="media/garden_daisy.svg" alt="" aria-hidden="true">
+        </figure>
+        <div class="views" aria-label="Game screens" data-ru-label="Экраны игры" role="group" hidden>
+          <button type="button" data-screen="pair" aria-pressed="true"><svg aria-hidden="true"><use href="#paw"/></svg><span data-ru="Поле">Board</span></button>
+          <button type="button" data-screen="dance" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17V6l11-3v12M9 9l11-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg><span data-ru="Дискотека">Disco</span></button>
+          <button type="button" data-screen="album" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 18V5a2 2 0 0 1 2-2h13v14H6a2 2 0 0 0 0 4h13m-2-4v4M8 7h7m-7 4h4"/></svg><span data-ru="Альбом">Album</span></button>
+          <button type="button" data-screen="wardrobe" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6a3 3 0 1 1 4.5 2.6L12 10V11l9 6a1 1 0 0 1-.6 2H3.6a1 1 0 0 1-.6-2l9-6"/></svg><span data-ru="Гардероб">Wardrobe</span></button>
+          <a class="watch" href="media/en-gameplay.mp4" aria-controls="gameplay">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6.6a.75.75 0 0 1 1.15-.64l8.4 5.4a.74.74 0 0 1 0 1.28l-8.4 5.4A.75.75 0 0 1 9 17.4Z" fill="currentColor"/></svg>
+            <span data-ru="Смотреть игру · 21 с">Watch gameplay · 21s</span>
+          </a>
+          <a id="direct" href="media/en-gameplay.mp4" data-ru="Открыть видео отдельно" hidden>Open video separately</a>
+        </div>
+        <span class="sr" role="status"></span>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <a class="studio" href="../index.html#games"><img src="../assets/brand/vyd-white.svg" width="396" height="240" alt="">ivanvyd</a>
+      <nav aria-label="Support" data-ru-label="Поддержка">
+        <a href="privacy.html#en" id="policy" data-ru="Конфиденциальность">Privacy</a>
+        <a href="../index.html#contact" data-ru="Поддержка">Support</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

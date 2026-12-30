@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="xUTJ8yahXbQjyBBRDlU3qYlLAcxlNNhFtTSrDdtoA_M">
 <title>ivanvyd · Games by Ivan Vydrin</title>
-<meta name="description" content="Games and small projects by Ivan Vydrin, an independent developer in Ukraine. Play Hamster Bounce: Ball Battle in your browser or on Google Play.">
+<meta name="description" content="Explore PUP PACK, a puppy puzzle in a cottage garden, and play Hamster Bounce: Ball Battle in your browser or on Google Play.">
 <meta name="theme-color" content="#0B111B">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://ivanvyd.github.io/">
@@ -127,6 +127,25 @@ section h2 { margin: 0 0 24px; font-size: clamp(1.7rem, 6vw, 2.3rem); line-heigh
   .project-shots { padding: 32px 32px 32px 0; }
 }
 
+/* The PUP PACK card uses the game's own garden and wordmark. */
+.pup-showcase { position:relative;isolation:isolate;display:grid;align-items:center;overflow:hidden;background:#fff7e4;color:#243e34;border-radius:28px; }
+.pup-story { padding:24px; }
+.pup-story h3, .pup-story p { margin:0; }
+.pup-story h3 a { display:block;max-width:240px; }
+.pup-story h3 a::after { content:"";position:absolute;inset:0; }
+.pup-story h3 img { display:block; }
+.pup-story p { max-width:24em;margin:16px 0 20px;line-height:1.45; }
+.pup-more { display:inline-flex;position:relative;min-height:48px;align-items:center;gap:12px;padding:10px 20px;border-radius:16px;background:#a82141;color:#fff;text-decoration:none;font-weight:700; }
+.pup-more span { font-size:1.25rem;line-height:1; }
+.pup-more:hover { background:#83162e; }
+.pup-showcase a:focus-visible { outline-color:#1850a3; }
+.pup-portrait { position:relative;z-index:-1;display:block;width:100%;height:100%;min-height:0;object-fit:cover; }
+@media (min-width:48rem) {
+  .pup-showcase { grid-template-columns:46% 54%; }
+  .pup-story { padding:28px 12px 36px 40px; }
+  .pup-portrait { position:absolute;inset:0 0 0 auto;width:54%;border-radius:20% 0 0 20% / 75% 0 0 75%; }
+}
+
 /* Hamster Bounce: its own candy palette and Fredoka, as on its page */
 .t-hamster { --p-bg1: #4c2b8c; --p-bg2: #1a0b2e; --p-text: #fffae6; --p-soft: #efe6fa; --p-accent: #ffdb54; --p-glow: rgba(92, 217, 201, .34); }
 .t-hamster h3 { font-family: "Fredoka HB", ui-rounded, system-ui, sans-serif; font-weight: 700; }
@@ -177,6 +196,16 @@ footer nav a { display: inline-flex; align-items: center; min-height: 44px; colo
     <h2 id="games-title">Games</h2>
     <ul class="projects">
       <li>
+        <article class="pup-showcase" aria-labelledby="pack-title">
+          <div class="pup-story">
+            <h3 id="pack-title"><a href="pup-pack/"><img src="pup-pack/media/wordmark.webp" width="2172" height="724" alt="PUP PACK"></a></h3>
+            <p>Fit the puppies together on a garden board. Match three of one breed and make room for the next pack.</p>
+            <a class="pup-more" href="pup-pack/" aria-label="Explore the garden in PUP PACK">Explore the garden <span aria-hidden="true">→</span></a>
+          </div>
+          <img class="pup-portrait" src="pup-pack/media/postcard.webp" width="1600" height="900" loading="lazy" decoding="async" alt="">
+        </article>
+      </li>
+      <li>
         <article class="project t-hamster" aria-labelledby="hb-title">
           <div class="project-body">
             <div class="project-head">
@@ -222,6 +251,7 @@ footer nav a { display: inline-flex; align-items: center; min-height: 44px; colo
     <img class="mark" src="assets/brand/vyd-white.svg" width="396" height="240" loading="lazy" alt="">
     <p>ivanvyd is run by Vydrin Ivan Denysovych, an individual entrepreneur (FOP) registered in Ukraine.</p>
     <nav aria-label="Legal">
+      <a href="pup-pack/privacy.html">PUP PACK privacy policy</a>
       <a href="hamster-bounce/privacy.html">Hamster Bounce privacy policy</a>
     </nav>
     <p class="fine">Google Play and the Google Play logo are trademarks of Google LLC.</p>

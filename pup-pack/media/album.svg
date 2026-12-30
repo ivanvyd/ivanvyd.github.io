@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="120" height="120" viewBox="0 0 100 100">
+<defs><linearGradient id="berry" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffaca3"/><stop offset="50%" stop-color="#ff6e84"/><stop offset="100%" stop-color="#d44575"/></linearGradient>
+<linearGradient id="plum" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#dbb8ff"/><stop offset="50%" stop-color="#a079dc"/><stop offset="100%" stop-color="#7647a4"/></linearGradient>
+<linearGradient id="ocean" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#95f1ef"/><stop offset="50%" stop-color="#4fc5de"/><stop offset="100%" stop-color="#4195d6"/></linearGradient>
+<linearGradient id="gold" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffef98"/><stop offset="50%" stop-color="#ffc24e"/><stop offset="100%" stop-color="#f48d25"/></linearGradient></defs>
+<g transform="rotate(-9 50 50)" stroke="#583677" stroke-width="4" stroke-linejoin="round">
+<rect x="12" y="11" width="74" height="80" rx="13" fill="#7752a0"/>
+<rect x="17" y="13" width="70" height="72" rx="8" fill="#fff9ec"/>
+<path d="M29 9 H79 Q87 9 87 17 V72 H27 Q19 72 15 80 V21 Q15 9 29 9Z" fill="url(#berry)"/>
+<path d="M29 10 V71" fill="none" stroke="#ac4175"/></g>
+<g fill="#fff3e1" transform="rotate(12 55 41)"><ellipse cx="41" cy="37" rx="4" ry="6"/><ellipse cx="50" cy="30" rx="4" ry="6"/><ellipse cx="61" cy="30" rx="4" ry="6"/><ellipse cx="70" cy="37" rx="4" ry="6"/><path d="M43 50 Q54 28 68 50 Q73 62 55 56 Q38 62 43 50Z"/></g>
+<path d="M22 14 L24 36" stroke="#ffecd7" stroke-linecap="round" stroke-width="5"/>
+</svg>

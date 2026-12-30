@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 100 100" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#ffec77"/><stop offset="1" stop-color="#ef7929"/>
+    </linearGradient>
+    <linearGradient id="ivory" x2="0" y2="1">
+      <stop stop-color="#fffef8"/><stop offset=".67" stop-color="#fff9e4"/><stop offset="1" stop-color="#ffd5a8"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(50 51.5) scale(2.77)">
+    <g fill="url(#ivory)" stroke="#ab5444" stroke-opacity=".63" stroke-width=".9">
+      <ellipse cy="-8" rx="5.7" ry="9"/>
+      <ellipse cy="-8" rx="5.7" ry="9" transform="rotate(51.43)"/>
+      <ellipse cy="-8" rx="5.7" ry="9" transform="rotate(102.86)"/>
+      <ellipse cy="-8" rx="5.7" ry="9" transform="rotate(154.29)"/>
+      <ellipse cy="-8" rx="5.7" ry="9" transform="rotate(205.71)"/>
+      <ellipse cy="-8" rx="5.7" ry="9" transform="rotate(257.14)"/>
+      <ellipse cy="-8" rx="5.7" ry="9" transform="rotate(308.57)"/>
+    </g>
+    <circle r="8.1" fill="#b95430"/>
+    <circle cy="-1" r="7" fill="url(#gold)"/>
+    <ellipse cx="-2" cy="-4" rx="3" ry="1.5" fill="#fff6ba"/>
+  </g>
+</svg>

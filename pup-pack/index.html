@@ -40,23 +40,46 @@
   <main>
     <section class="garden wrap" aria-labelledby="title">
       <h1 id="title"><img src="media/wordmark.webp" width="2172" height="724" alt="PUP PACK" fetchpriority="high"></h1>
-      <div class="portrait" aria-hidden="true">
-        <div class="arch"><img class="orchard" src="media/orchard.webp" width="941" height="1671" alt="" fetchpriority="high"></div>
-        <div class="shade"></div>
-        <img src="media/mascot.webp" alt="" class="dog" width="1536" height="1024" fetchpriority="high">
-        <svg class="butterfly" viewBox="0 0 170 130" fill="none">
-          <path d="M3 124c21-1 47-23 42-46-7-32-43-11-21 6 22 16 69-4 84-35" stroke="#346058" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="3 8"/>
-          <g transform="translate(118 34) rotate(24)" stroke="#28386d" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round">
-            <path d="M-3 0C-15-38-51-28-29-3q-10 22 12 18Q-7 13-3 3M3 0C17-38 51-28 29-3q10 22-12 18Q7 13 3 3" fill="#61c2fe"/>
-            <path d="M-5-20q6 3 5 12 1-9 5-12M0-9v21"/>
-            <path d="M-26-15l3 3M26-15l-3 3" stroke="#fff4bd" stroke-width="6"/>
-          </g>
-        </svg>
-        <div class="posy">
-          <img class="stem" src="media/sprig.svg" alt="">
-          <img class="flower" src="media/garden_daisy.svg" alt="">
-          <img class="bud" src="media/garden_bud.svg" alt="">
+      <div class="stage" id="disco" role="group" aria-label="Listen to the garden disco" data-ru-label="Послушать дискотеку в саду">
+        <div class="portrait" aria-hidden="true">
+          <div class="arch"><img class="orchard" src="media/orchard.webp" width="941" height="1671" alt="" fetchpriority="high"><span class="mirror"></span></div>
+          <div class="shade"></div>
+          <img src="media/mascot.webp" alt="" class="dog" width="1536" height="1024" fetchpriority="high">
+          <svg class="butterfly" viewBox="0 0 170 130" fill="none">
+            <path d="M3 124c21-1 47-23 42-46-7-32-43-11-21 6 22 16 69-4 84-35" stroke="#346058" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="3 8"/>
+            <g transform="translate(118 34) rotate(24)" stroke="#28386d" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M-3 0C-15-38-51-28-29-3q-10 22 12 18Q-7 13-3 3M3 0C17-38 51-28 29-3q10 22-12 18Q7 13 3 3" fill="#61c2fe"/>
+              <path d="M-5-20q6 3 5 12 1-9 5-12M0-9v21"/>
+              <path d="M-26-15l3 3M26-15l-3 3" stroke="#fff4bd" stroke-width="6"/>
+            </g>
+          </svg>
+          <div class="posy">
+            <img class="stem" src="media/sprig.svg" alt="">
+            <img class="flower" src="media/garden_daisy.svg" alt="">
+            <img class="bud" src="media/garden_bud.svg" alt="">
+          </div>
         </div>
+        <audio id="preview" src="media/soft-garden.mp3" preload="none"></audio>
+        <a id="listen-file" href="media/soft-garden.mp3" data-ru="Послушать дискотеку в саду · 24 с">Hear the garden disco · 24s</a>
+        <div class="player" hidden>
+          <button type="button" id="listen" aria-controls="preview">
+            <svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
+              <path class="start" d="M11 8.8a.9.9 0 0 1 1.4-.76l11.2 7.2a.9.9 0 0 1 0 1.52l-11.2 7.2a.9.9 0 0 1-1.4-.76Z"/>
+              <path class="pause" d="M10 9h4v14h-4zm8 0h4v14h-4z"/>
+            </svg>
+            <span class="start"><span class="sr" data-ru="Слушать · ">Play · </span><span data-ru="Дискотека в саду">Garden disco</span></span>
+            <span class="pause" data-ru="Пауза">Pause</span>
+            <span id="remaining" aria-hidden="true">0:24</span>
+          </button>
+          <div class="stamps" role="group" aria-label="Jump to a combo" data-ru-label="Перейти к комбо">
+              <button type="button" data-beat="1.65" aria-label="Play from paw 1" data-ru-label="Слушать с лапки 1" aria-controls="preview"><svg aria-hidden="true"><use href="#paw"/></svg></button>
+              <button type="button" data-beat="2.77" aria-label="Play from paw 2" data-ru-label="Слушать с лапки 2" aria-controls="preview"><svg aria-hidden="true"><use href="#paw"/></svg></button>
+              <button type="button" data-beat="3.98" aria-label="Play from paw 3" data-ru-label="Слушать с лапки 3" aria-controls="preview"><svg aria-hidden="true"><use href="#paw"/></svg></button>
+              <button type="button" data-beat="5.05" aria-label="Play from paw 4" data-ru-label="Слушать с лапки 4" aria-controls="preview"><svg aria-hidden="true"><use href="#paw"/></svg></button>
+              <button type="button" data-beat="6.21" aria-label="Play from paw 5" data-ru-label="Слушать с лапки 5" aria-controls="preview"><svg aria-hidden="true"><use href="#paw"/></svg></button>
+          </div>
+        </div>
+        <span class="sr" role="status" id="sound-status"></span>
       </div>
       <div class="intro">
         <h2 data-ru="Ещё один корги поместится?">Room for one more corgi?</h2>
@@ -77,12 +100,12 @@
       <div class="wrap story">
         <div class="story-copy">
           <h2 id="album-title" data-ru="Один ход, две стаи">One move, two packs</h2>
-          <p id="caption" data-ru="На одной фигуре корги и хаски. Оба считаются отдельно. Найдёшь место, где каждый соберёт свою стаю?">A corgi and a husky share one piece. Each pup counts separately. Can you find a spot where they both complete a pack?</p>
+          <p id="caption" data-ru="Поставь корги и хаски на подсвеченные клетки. Каждый щенок соберёт свою стаю.">Slide the corgi and husky onto the highlighted squares. Each pup completes a pack of its own.</p>
         </div>
         <figure class="photo">
           <svg aria-hidden="true" class="paws" viewBox="0 0 140 160"><use href="#paw" x="9" y="104" width="29" height="29" transform="rotate(20 25 120)"/><use href="#paw" x="62" y="69" width="29" height="29" transform="rotate(43 76 85)"/><use href="#paw" x="66" y="13" width="29" height="29" transform="rotate(34 81 28)"/></svg>
           <a id="zoom" href="media/en-pair.webp" aria-label="Open full screenshot" data-ru-label="Открыть снимок целиком">
-            <img id="screen" width="1080" height="1920" src="media/en-pair.webp" alt="A corgi and a husky share a square on the seven-by-seven board.">
+            <img id="screen" width="1080" height="1920" src="media/en-pair.webp" alt="The board highlights two packs that the corgi and husky can complete together.">
             <svg class="zoom-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10V5h5m4 0h5v5m0 4v5h-5m-4 0H5v-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
           </a>
           <video id="gameplay" width="1080" height="1920" controls playsinline preload="none" tabindex="0" hidden aria-label="PUP PACK gameplay, 21 seconds" data-ru-label="PUP PACK в игре, 21 секунда" aria-describedby="caption"></video>

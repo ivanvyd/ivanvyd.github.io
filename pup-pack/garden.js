@@ -12,7 +12,7 @@
     pair: {
       en: [$("#album-title").textContent, $("#caption").textContent, screen.alt],
       ru: [$("#album-title").dataset.ru, $("#caption").dataset.ru,
-        "Корги и хаски на одной квадратной фигуре. На поле семь рядов по семь клеток."]
+        "Подсветка на поле показывает, как собрать две стаи одной фигурой с корги и хаски."]
     },
     dance: {
       en: ["The garden disco", "Fill all five paw prints and the disco ball drops. Each pack you clear while the pups dance earns double points.",
@@ -22,9 +22,9 @@
     },
     album: {
       en: ["Who’s in the pack?", "Meet 20 breeds as you play. Open the album to see which pups you’ve found and who’s still missing.",
-        "The breed album shows twelve of the twenty puppies."],
+        "The first page of the album shows twelve of the twenty breeds and a photo button."],
       ru: ["Кто уже в стае?", "В игре 20 пород. Загляни в альбом, чтобы узнать, кто уже с тобой, а кого ещё предстоит встретить.",
-        "В альбоме видны двенадцать из двадцати пород."]
+        "На первой странице альбома видны двенадцать из двадцати пород и кнопка с фотографиями."]
     },
     wardrobe: {
       en: ["A frog hat for a spaniel", "Spend the paws you earn on gifts. Each one adds something new to your wardrobe. Any pup can wear all 50 accessories.",
@@ -37,6 +37,74 @@
   const labels = all("[data-ru-label]").map(node => [node, node.getAttribute("aria-label")]);
   let language = "en";
   let selected = "pair";
+  const stage = $("#disco");
+  const preview = $("#preview");
+  const stamps = all("[data-beat]");
+  const remaining = $("#remaining");
+  const soundStatus = $("#sound-status");
+  const danceStart = 7.6;
+  const danceEnd = 18.1;
+  let frame;
+  const syncStage = () => {
+    const t = preview.ended ? 0 : preview.currentTime;
+    const dancing = t >= danceStart && t < danceEnd;
+    const left = stamps.length * (danceEnd - t) / (danceEnd - danceStart);
+    stamps.forEach((paw, index) => {
+      const filled = t < danceStart ? t >= Number(paw.dataset.beat) : index < left;
+      paw.classList.toggle("filled", filled);
+    });
+    stage.classList.toggle("dancing", dancing);
+    const seconds = Math.ceil((preview.duration || 24) - t);
+    const clock = "0:" + String(seconds).padStart(2, "0");
+    if (remaining.textContent !== clock) remaining.textContent = clock;
+  };
+  const animate = () => {
+    syncStage();
+    if (!preview.paused && preview.currentTime < danceEnd && stage.classList.contains("in-view")) {
+      frame = requestAnimationFrame(animate);
+    }
+  };
+  const playbackChanged = () => {
+    cancelAnimationFrame(frame);
+    stage.classList.toggle("playing", !preview.paused);
+    animate();
+  };
+  const useFile = () => {
+    preview.pause();
+    $(".player").hidden = true;
+    $("#listen-file").hidden = false;
+    soundStatus.textContent = language === "ru" ? "Открой запись отдельно." : "Open the audio file to listen.";
+  };
+  const listen = from => {
+    video.pause();
+    stage.classList.add("started");
+    if (from !== undefined) preview.currentTime = from;
+    preview.play()?.catch(error => {
+      if (error.name !== "AbortError") useFile();
+    });
+  };
+  if (preview.canPlayType("audio/mpeg")) {
+    $("#listen-file").hidden = true;
+    $(".player").hidden = false;
+    $("#listen").addEventListener("click", () => preview.paused ? listen() : preview.pause());
+    // Start just before the attack so tapping a paw keeps that combo audible.
+    stamps.forEach(paw => paw.addEventListener("click", () => listen(Number(paw.dataset.beat) - .09)));
+    preview.addEventListener("play", playbackChanged);
+    preview.addEventListener("pause", playbackChanged);
+    preview.addEventListener("ended", playbackChanged);
+    preview.addEventListener("timeupdate", syncStage);
+    preview.addEventListener("seeked", playbackChanged);
+    preview.addEventListener("error", useFile);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        stage.classList.toggle("in-view", entry.isIntersecting);
+        playbackChanged();
+      }).observe(stage);
+    } else {
+      stage.classList.add("in-view");
+    }
+  }
+  video.addEventListener("play", () => preview.pause());
   const isVideo = visible => {
     video.hidden = !visible;
     $("#zoom").hidden = visible;
@@ -55,9 +123,10 @@
     screen.src = src;
     $("#zoom").href = src;
     all("[data-screen]").forEach(node => node.setAttribute("aria-pressed", node.dataset.screen === id));
-    if (announce) $(".sr").textContent = heading + " " + text;
+    if (announce) $(".story .sr").textContent = heading + " " + text;
   };
   const play = event => {
+    preview.pause();
     if (event.ctrlKey || event.altKey || event.shiftKey || event.metaKey || !video.canPlayType("video/mp4")) return;
     event.preventDefault();
     const url = event.currentTarget.href;
@@ -88,7 +157,7 @@
       $("#caption").textContent = language === "ru"
         ? "Не удалось запустить ролик. Попробуй открыть его отдельно."
         : "The clip couldn’t play here. Try opening it separately.";
-      $(".sr").textContent = $("#caption").textContent;
+      $(".story .sr").textContent = $("#caption").textContent;
     }
   });
   const changeLanguage = lang => {
@@ -104,7 +173,12 @@
   };
   all(".watch").forEach(node => node.addEventListener("click", play));
   $(".explore").addEventListener("click", () => show("pair", false));
-  window.addEventListener("pagehide", () => video.pause());
+  const quiet = () => {
+    video.pause();
+    preview.pause();
+  };
+  window.addEventListener("pagehide", quiet);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) quiet(); });
   all("[data-lang]").forEach(node => node.addEventListener("click", () => changeLanguage(node.dataset.lang)));
   all("[data-screen]").forEach(node => node.addEventListener("click", () => show(node.dataset.screen)));
   $(".locales").hidden = false;

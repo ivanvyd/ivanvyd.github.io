@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nap Pack · A cozy puppy puzzle</title>
+  <meta name="description" content="Find a fourth furry friend and watch the puppies curl up. Try a match in the Nap Pack bakery, listen to Moonlight and see the game.">
+  <meta name="theme-color" content="#fff5de">
+  <link rel="canonical" href="https://ivanvyd.github.io/nap-pack/">
+  <link rel="icon" href="media/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nap Pack · A cozy puppy puzzle">
+  <meta property="og:description" content="Which puppy belongs in the basket? Match four of a breed and tuck them in.">
+  <meta property="og:url" content="https://ivanvyd.github.io/nap-pack/">
+  <meta property="og:image" content="https://ivanvyd.github.io/nap-pack/media/icon.png">
+  <meta property="og:image:alt" content="Nap Pack game icon">
+  <link rel="stylesheet" href="bakery.css">
+  <script defer src="bakery.js"></script>
+</head>
+<body>
+  <header>
+    <a href="../#games"><span aria-hidden="true">←</span> All games</a>
+    <audio id="music" preload="none" loop src="media/moonlight.mp3"></audio>
+    <button type="button" id="listen" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path id="play" d="M6 4a1 1 0 0 1 1.5-.9l13 8a1 1 0 0 1 0 1.8l-13 8A1 1 0 0 1 6 20Z"/>
+        <path id="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/>
+      </svg>
+      <span>Play Moonlight</span>
+    </button>
+    <span id="music-error" role="status"></span>
+  </header>
+
+  <main>
+    <section class="shop" aria-labelledby="title">
+      <div class="sign">
+        <h1 id="title">Nap <span>Pack</span></h1>
+        <p>A cozy puppy puzzle</p>
+      </div>
+      <div class="window" role="img" aria-label="Three corgis in a wicker basket in the bakery. One spot is empty.">
+        <div class="basket">
+          <img src="media/corgi.webp" alt="">
+          <img src="media/corgi.webp" alt="">
+          <img src="media/corgi.webp" alt="">
+          <img src="media/corgi.webp" alt="">
+          <span class="spot" aria-hidden="true">?</span>
+          <div class="dream" aria-hidden="true">z<span>z</span>Z</div>
+        </div>
+      </div>
+      <div class="counter" hidden>
+        <p role="status" id="hint">Which pup makes four corgis?</p>
+        <div class="tray">
+          <button type="button" value="dalmatian"><img src="media/dalmatian.webp" alt="">Dalmatian</button>
+          <button type="button" value="corgi"><img src="media/corgi.webp" alt="">Corgi</button>
+          <button type="button" value="dachshund"><img src="media/dachshund.webp" alt="">Dachshund</button>
+        </div>
+        <div class="again" hidden>
+          <button type="button"><img src="media/heart.webp" alt="">Try another breed</button>
+        </div>
+      </div>
+      <a class="inside" href="#game"><span>See the game</span> <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="album" id="game" aria-labelledby="game-title">
+      <img class="cookie" src="media/paw.webp" width="148" height="135" alt="">
+      <h2 id="game-title">How to make a nap</h2>
+      <p>Tap a puppy, then a bed. Pups of the same breed hop over from neighboring beds. Get four together and they curl up for a nap.</p>
+      <div class="screens">
+        <figure>
+          <img src="media/gameplay.webp" width="780" height="1560" loading="lazy" alt="Nine beds by the sea. A corgi is ready to join the middle bed.">
+          <figcaption>
+            <h3>Start a chain</h3>
+            <p>Set off two or more naps in one move to earn hearts.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="media/book.webp" width="780" height="1560" loading="lazy" alt="The Pup book with breed stickers, hearts and empty spaces to fill.">
+          <figcaption>
+            <h3>Fill your Pup book</h3>
+            <p>Each breed’s first nap earns a sticker. There are 26 to collect.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="media/wardrobe.webp" width="780" height="1560" loading="lazy" alt="A Welsh corgi tries on a red toadstool hat in the Wardrobe.">
+          <figcaption>
+            <h3>Try on a hat</h3>
+            <p>Finish a nap in each corner bed to unlock the toadstool hat.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="../#games">All games</a>
+    <a href="privacy.html">Nap Pack privacy policy</a>
+  </footer>
+</body>
+</html>
